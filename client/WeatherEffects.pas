@@ -66,7 +66,7 @@ begin
     end;
   end;
 
-  PlaySound(SFX_WIND, CHANNEL_WEATHER);
+  PlaySound(SFX_RAIN, CHANNEL_WEATHER);
 end;
 
 // Backgorund animation and sound for sandstorm
@@ -128,7 +128,7 @@ begin
     end;
   end;
 
-  PlaySound(SFX_WIND, CHANNEL_WEATHER);
+  PlaySound(SFX_SNOW, CHANNEL_WEATHER);
 end;
 
 end.
