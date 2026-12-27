@@ -1,5 +1,6 @@
 if(APPLE)
-  add_flag_append(CMAKE_Pascal_FLAGS "-Fl/usr/local/lib")
+  get_filename_component(PHYSFS_LIBRARY_DIR "${PHYSFS_LIBRARY}" DIRECTORY)
+  add_flag_append(CMAKE_Pascal_FLAGS "-Fl${PHYSFS_LIBRARY_DIR}")
   add_flag_append(CMAKE_Pascal_FLAGS "-Fu./macOS/Frameworks")
   add_flag_append(CMAKE_Pascal_FLAGS "-Fl./macOS/Frameworks")
   add_flag_append(CMAKE_Pascal_FLAGS "-Fu./macOS/Frameworks")
