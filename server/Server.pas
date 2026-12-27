@@ -577,8 +577,8 @@ begin
   WriteLn('');
   WriteLn(StringOfChar('-', 79));
 
-	{$IF defined(USE_LEGACY_SET8087CW) and not defined(DEBUG)}
-	  {$IF defined(cpui386) or defined(cpux86_64)}
+  {$IF defined(USE_LEGACY_SET8087CW) and not defined(DEBUG)}
+    {$IF defined(cpui386) or defined(cpux86_64)}
       // Configure x87 precision (80-bit), round to nearest and disable FPU exceptions
       // NOTE: Portable rounding and FPU exception masking is also configured in initialization section
       Set8087CW($133F);
