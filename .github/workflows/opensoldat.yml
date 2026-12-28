@@ -118,6 +118,11 @@ jobs:
 #           C:\fpc64.exe /silent /nocancel /suppressmsgboxes=no
 #        shell: cmd
 
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
       - name: Setup Lazarus environment
         uses: gcarreno/setup-lazarus@v3.3.1
         with:
@@ -131,7 +136,6 @@ jobs:
 
       - name: Build OpenSoldat
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
           set PATH=%PATH%;C:\fpc\3.2.2\bin\i386-win32
           set OPENSSL_ROOT_DIR=C:\vcpkg\installed\x64-windows
           set PHYSFSDIR=C:\vcpkg\installed\x64-windows

@@ -11699,7 +11699,7 @@ end;
 
 {$ifdef fpc}
   // @OpenSoldatPatch
-  {$if defined(cpupowerpc) or defined(cpuarm)}
+  {$if defined(cpupowerpc) or defined(cpuarm) or defined(cpu64)}
     {$define empty_methods_handler}
   {$ifend}
 {$endif}

@@ -577,9 +577,14 @@ begin
   WriteLn('');
   WriteLn(StringOfChar('-', 79));
 
-  {$IFNDEF CPUARM}
-  // Disable FPU exceptions
-  Set8087CW($133F);
+  {$IF defined(USE_LEGACY_SET8087CW) and not defined(DEBUG)}
+    {$IF defined(cpui386) or defined(cpux86_64)}
+      // Configure x87 precision (80-bit), round to nearest and disable FPU exceptions
+      // NOTE: Portable rounding and FPU exception masking is also configured in initialization section
+      Set8087CW($133F);
+    {$ELSE}
+      {$WARNING USE_LEGACY_SET8087CW is only supported on x86 and x86_64}
+    {$ENDIF}
   {$ENDIF}
 
   Randomize;
@@ -1521,12 +1526,13 @@ begin
 end;
 
 initialization
+  // Apply portable Set8087CW options (no x87 precision available)
   {$IFNDEF DEBUG}
-  // Mask exceptions on 32 and 64 bit fpc builds
-  {$IF defined(cpui386) or defined(cpux86_64)}
+  // Disable FPU exceptions
   SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow,
     exUnderflow, exPrecision]);
   {$ENDIF}
-  {$ENDIF}
+  // Round to nearest
+  SetRoundMode(rmNearest);
 
 end.
