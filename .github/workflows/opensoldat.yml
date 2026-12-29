@@ -5,10 +5,10 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout OpenSoldat code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout launcher code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: opensoldat/launcher
           path: launcher
@@ -85,10 +85,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout OpenSoldat code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout launcher code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: opensoldat/launcher
           path: launcher
@@ -172,7 +172,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
 
@@ -201,7 +201,7 @@ jobs:
     needs: [linux, windows, macos]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download artifacts
         uses: actions/download-artifact@v4
