@@ -87,7 +87,7 @@ jobs:
           path: OpenSoldatServer-linux-x64.tar
 
   windows:
-    runs-on: windows-latest
+    runs-on: windows-2025
     steps:
       - name: Checkout OpenSoldat code
         uses: actions/checkout@v7
