@@ -174,7 +174,7 @@ jobs:
           path: build/OpenSoldatServer-win32-x64
 
   macos:
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
