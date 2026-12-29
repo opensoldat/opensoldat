@@ -21,7 +21,7 @@ jobs:
       - name: Setup Lazarus environment
         uses: gcarreno/setup-lazarus@v3.4.1
         with:
-          lazarus-version: "3.0"
+          lazarus-version: "4.4"
           #include-packages: "Synapse 40.1"
           #with-cache: true
 
@@ -126,7 +126,7 @@ jobs:
       - name: Setup Lazarus environment
         uses: gcarreno/setup-lazarus@v3.4.1
         with:
-          lazarus-version: "3.0"
+          lazarus-version: "4.4"
           #include-packages: "Synapse 40.1"
           with-cache: false
 
