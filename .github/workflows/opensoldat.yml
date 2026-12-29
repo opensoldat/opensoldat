@@ -2,7 +2,7 @@ on: [push, pull_request, workflow_dispatch]
 name: OpenSoldat
 jobs:
   linux:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout OpenSoldat code
         uses: actions/checkout@v7
@@ -196,7 +196,7 @@ jobs:
           path: build/OpenSoldat-macos-arm64
 
   continuous:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: github.ref == 'refs/heads/develop'
     needs: [linux, windows, macos]
     steps:
