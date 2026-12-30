@@ -15,7 +15,7 @@ This repository contains the source code of the so-called 1.8 version. Compared 
 - OpenAL
 - FreeType 2.6.1
 - PhysFS 3.0.2
-- [GameNetworkingSockets v1.4.1](https://github.com/ValveSoftware/GameNetworkingSockets/releases/tag/v1.4.1)
+- [GameNetworkingSockets v1.6.1](https://github.com/ValveSoftware/GameNetworkingSockets/releases/tag/v1.6.1)
 
 ## Building OpenSoldat
 
