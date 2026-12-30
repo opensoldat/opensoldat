@@ -81,6 +81,6 @@ If you decide to follow the approaches below, you will have to download OpenSold
 
 ## Running OpenSoldat
 
-You need to start the server first, and then join the game with client.
+You need to start the server first, and then join the game with the client.
 1. Run `opensoldatserver`
 2. Run `opensoldat -join 127.0.0.1 23073` (more generically `-join ip port`)

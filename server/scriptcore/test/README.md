@@ -43,5 +43,5 @@ To run the tests with another build system:
 You have 2 options:
    - Temporarily copy `ScriptFFITests.pas` to the `server/scriptcore` directory
    - Add `server/scriptcore/test` directory to search paths of units (`-Fu` parameter)
-3. Build OpenSoldatServer with `-dSCRIPT_FFI_FUZZ` custom option
+3. Build OpenSoldatServer with the `-dSCRIPT_FFI_FUZZ` custom option
 4. Copy the `ffi` directory to the `scripts` directory of your OpenSoldatServer build
