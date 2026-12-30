@@ -1,14 +1,19 @@
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [develop, master]
+  pull_request:
+    branches: [develop, master]
+  workflow_dispatch:
 name: OpenSoldat
 jobs:
   linux:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout OpenSoldat code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Checkout launcher code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: opensoldat/launcher
           path: launcher
@@ -19,9 +24,9 @@ jobs:
           sudo apt-get install cmake git libprotobuf-dev protobuf-compiler libssl-dev libsdl2-dev libopenal-dev libphysfs-dev libfreetype6 patchelf
 
       - name: Setup Lazarus environment
-        uses: gcarreno/setup-lazarus@v3.3.1
+        uses: gcarreno/setup-lazarus@3ee9d77e0c771b37c1069f218cb68bd5ce7c30fe # v3.4.1
         with:
-          lazarus-version: "3.0"
+          lazarus-version: "4.4"
           #include-packages: "Synapse 40.1"
           #with-cache: true
 
@@ -70,39 +75,39 @@ jobs:
           tar -cvf OpenSoldatServer-linux-x64.tar -C build OpenSoldatServer
 
       - name: Upload game build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-build
           path: launcher/out/make/zip/linux/x64/
 
       - name: Upload server-only build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-server-build
           path: OpenSoldatServer-linux-x64.tar
 
   windows:
-    runs-on: windows-latest
+    runs-on: windows-2025
     steps:
       - name: Checkout OpenSoldat code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Checkout launcher code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: opensoldat/launcher
           path: launcher
 
       #- name: Cache fpc
       #  id: fpc
-      #  uses: actions/cache@v4
+      #  uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       #  with:
       #    path: C:\fpc
       #    key: freepascal-3.2.2
 
       - name: Cache vcpkg
         id: vcpkg-cache
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: C:\vcpkg\installed
           key: vcpkg-cache
@@ -119,14 +124,14 @@ jobs:
 #        shell: cmd
 
       - name: Setup MSVC
-        uses: ilammy/msvc-dev-cmd@v1
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
         with:
           arch: x64
 
       - name: Setup Lazarus environment
-        uses: gcarreno/setup-lazarus@v3.3.1
+        uses: gcarreno/setup-lazarus@3ee9d77e0c771b37c1069f218cb68bd5ce7c30fe # v3.4.1
         with:
-          lazarus-version: "3.0"
+          lazarus-version: "4.4"
           #include-packages: "Synapse 40.1"
           with-cache: false
 
@@ -158,23 +163,21 @@ jobs:
           npm ci
           npm run make
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-build
           path: launcher/out/make/zip/win32/x64/
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: OpenSoldatServer-win32-x64
           path: build/OpenSoldatServer-win32-x64
 
   macos:
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          submodules: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install dependencies
         run: |
@@ -186,30 +189,30 @@ jobs:
           mkdir build
           cd build
           export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/opt/openssl@3/lib/pkgconfig
-          cmake -DCMAKE_INSTALL_PREFIX=./OpenSoldat-macos-x64 -DOPENSSL_ROOT_DIR=$(brew --prefix openssl@3) .. -DCMAKE_BUILD_TYPE="Release"
+          cmake -DCMAKE_INSTALL_PREFIX=./OpenSoldat-macos-arm64 -DOPENSSL_ROOT_DIR=$(brew --prefix openssl@3) .. -DCMAKE_BUILD_TYPE="Release"
           make
           make install
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: OpenSoldat-macos-x64
-          path: build/OpenSoldat-macos-x64
+          name: OpenSoldat-macos-arm64
+          path: build/OpenSoldat-macos-arm64
 
   continuous:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: github.ref == 'refs/heads/develop'
     needs: [linux, windows, macos]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
 
       - name: Zip build dirs back together
         run: |
           ls
-          zip -r OpenSoldat-macos-x64.zip OpenSoldat-macos-x64
+          zip -r OpenSoldat-macos-arm64.zip OpenSoldat-macos-arm64
           zip -r OpenSoldatServer-win32-x64.zip OpenSoldatServer-win32-x64
 
       - name: Upload release
@@ -227,7 +230,7 @@ jobs:
           gh release create continuous \
             windows-build/*.zip \
             OpenSoldatServer-win32-x64.zip \
-            OpenSoldat-macos-x64.zip \
+            OpenSoldat-macos-arm64.zip \
             linux-build/*.zip \
             linux-server-build/*.tar \
             --notes "OpenSoldat 1.8 alpha dev build" \
