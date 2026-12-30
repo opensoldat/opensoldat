@@ -4,7 +4,7 @@
 # Abort on non-zero return code
 set -e
 
-ARCH=x86_64
+ARCH="${ARCH:-$(uname -m)}"
 SRC="$(dirname $0)/.."
 BUILD="$SRC/build"
 BUNDLE="$BUILD/OpenSoldat Client.app"
