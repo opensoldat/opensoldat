@@ -35,7 +35,7 @@ install_name_tool -id @loader_path/libfreetype.dylib libfreetype.dylib
 
 Use the official `SDL2.framework` file from SDL's website.
 
-*Alterantively,* compile libSDL2.dylib:
+*Alternatively,* compile libSDL2.dylib:
 
 ```
 cd <SDL2 source directory>

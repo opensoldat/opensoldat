@@ -90,7 +90,7 @@ To generate `gns_functions.txt` (Linux only):
 
 ### Notes:
 
-* The `k_ERemoteStoragePlatformAll` test fails, at least on Linux, due to it's signed enum type. FPC provides no way to control this, meaning we would have to switch to typed constants instead of enums to make it pass. I would say it doesn't matter, you can ignore that test if it is the only one failing.
+* The `k_ERemoteStoragePlatformAll` test fails, at least on Linux, due to its signed enum type. FPC provides no way to control this, meaning we would have to switch to typed constants instead of enums to make it pass. I would say it doesn't matter, you can ignore that test if it is the only one failing.
 
 ### Todo:
 
