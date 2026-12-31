@@ -176,7 +176,7 @@ jobs:
   macos:
     runs-on: macos-26
     steps:
-      - name: Checkout code
+      - name: Checkout OpenSoldat code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install dependencies
@@ -203,7 +203,7 @@ jobs:
     if: github.ref == 'refs/heads/develop'
     needs: [linux, windows, macos]
     steps:
-      - name: Checkout code
+      - name: Checkout OpenSoldat code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Download artifacts
