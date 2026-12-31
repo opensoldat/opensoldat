@@ -35,7 +35,7 @@ jobs:
 #          curl -L -o ./fpc.deb https://sourceforge.net/projects/lazarus/files/Lazarus%20Linux%20amd64%20DEB/Lazarus%202.2.2/fpc-laz_3.2.2-210709_amd64.deb/download
 #          sudo apt-get install ./fpc.deb
 
-      - name: Compile OpenSoldat
+      - name: Build OpenSoldat
         run: |
           export BUILD_ID=${GITHUB_SHA::8}
 
@@ -183,7 +183,7 @@ jobs:
         run: |
           brew install openssl@3 protobuf fpc cmake sdl2 physfs freetype2
 
-      - name: Compile OpenSoldat
+      - name: Build OpenSoldat
         run: |
           export BUILD_ID=${GITHUB_SHA::8}
           mkdir build
