@@ -10,12 +10,15 @@ option(BUILD_GNS "Build GameNetworkingSockets" True)
 
 option(CROSS_LINUX_x86_64 "Cross compile to Linux x86_64" False)
 option(CROSS_LINUX_i386 "Cross compile to Linux i386" False)
+option(CROSS_LINUX_aarch64 "Cross compile to Linux aarch64" False)
 
 option(CROSS_WINDOWS_x86_64 "Cross compile to Windows x86_64" False)
 option(CROSS_WINDOWS_i386 "Cross compile to Windows i386" False)
+option(CROSS_WINDOWS_aarch64 "Cross compile to Windows aarch64" False)
 
 option(CROSS_DARWIN_x86_64 "Cross compile to macOS x86_64" False)
 option(CROSS_DARWIN_i386 "Cross compile to macOS i386" False)
+option(CROSS_DARWIN_aarch64 "Cross compile to macOS aarch64" False)
 
 option(ADD_BFT "Copy BFT test to scripts directory" False)
 option(ADD_FFI_FUZZ "Enable ScriptCore FFI fuzz tests" False)
@@ -139,6 +142,10 @@ if(CROSS_LINUX_i386)
   add_flag_prepend(CMAKE_Pascal_FLAGS "-Tlinux -Pi386")
 endif()
 
+if(CROSS_LINUX_aarch64)
+  add_flag_prepend(CMAKE_Pascal_FLAGS "-Tlinux -Paarch64")
+endif()
+
 
 if(CROSS_WINDOWS_x86_64)
   add_flag_prepend(CMAKE_Pascal_FLAGS "-Twin64 -Px86_64")
@@ -148,6 +155,10 @@ if(CROSS_WINDOWS_i386)
   add_flag_prepend(CMAKE_Pascal_FLAGS "-Twin32 -Pi386")
 endif()
 
+if(CROSS_WINDOWS_aarch64)
+  add_flag_prepend(CMAKE_Pascal_FLAGS "-Twin64 -Paarch64")
+endif()
+
 
 if(CROSS_DARWIN_x86_64)
   add_flag_prepend(CMAKE_Pascal_FLAGS "-Tdarwin -Px86_64")
@@ -155,6 +166,10 @@ endif()
 
 if(CROSS_DARWIN_i386)
   add_flag_prepend(CMAKE_Pascal_FLAGS "-Tdarwin -Pi386")
+endif()
+
+if(CROSS_DARWIN_aarch64)
+  add_flag_prepend(CMAKE_Pascal_FLAGS "-Tdarwin -Paarch64")
 endif()
 
 
