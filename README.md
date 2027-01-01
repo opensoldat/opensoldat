@@ -52,7 +52,7 @@ CMake 3.14+ is required.
 
 1. `brew install openssl@3 protobuf fpc cmake sdl2 physfs freetype2`
 2. `mkdir build && cd build`
-3. `export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/opt/openssl@3/lib/pkgconfig`
+3. `export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:$(brew --prefix openssl@3)/lib/pkgconfig"`
 4. `cmake -DOPENSSL_ROOT_DIR=$(brew --prefix openssl@3) ..`
 5. `make`
 
