@@ -45,7 +45,7 @@ CMake 3.14+ is required.
 7. `set PHYSFSDIR=C:\vcpkg\installed\x64-windows`
 8. `mkdir build`
 9. `cd build`
-10. `cmake -G "NMake Makefiles" -DCROSS_WINDOWS_64=1 -DCMAKE_TOOLCHAIN_FILE="C:\vcpkg\scripts\buildsystems\vcpkg.cmake" -DSDL2_BUILDING_LIBRARY=1 ..`
+10. `cmake -G "NMake Makefiles" -DCROSS_WINDOWS_x86_64=1 -DCMAKE_TOOLCHAIN_FILE="C:\vcpkg\scripts\buildsystems\vcpkg.cmake" -DSDL2_BUILDING_LIBRARY=1 ..`
 11. `nmake`
 
 #### Build steps for macOS
